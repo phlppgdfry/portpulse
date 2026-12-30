@@ -14,6 +14,7 @@ import { SavingsSummary }    from './components/SavingsSummary';
 import { TruckLog }          from './components/TruckLog';
 import { WeekTrendChart }    from './components/WeekTrendChart';
 import { DeadTimeBreakdown } from './components/DeadTimeBreakdown';
+import { VisitAnalysis }     from './components/VisitAnalysis';
 
 function Footer() {
   return (
@@ -89,17 +90,19 @@ export default function App() {
   return (
     <TerminalProvider>
       <div className="min-h-screen bg-[#0b0d16]">
+        <a href="#main" className="skip-link">Naar hoofdinhoud</a>
         {/* Subtle top glow */}
         <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[600px] h-48 bg-cyan-500/5 blur-[80px] pointer-events-none" />
 
-        <Header />
+        <Header dataMode={activeTab === 'data'} />
         <TabNav active={activeTab} onSelect={setActiveTab} />
 
-        <main className="max-w-[1600px] mx-auto px-4 sm:px-6 py-6 space-y-4 relative">
+        <main id="main" tabIndex={-1} className="max-w-[1600px] mx-auto px-4 sm:px-6 py-6 space-y-4 relative">
           <section className="portfolio-intro">
-            <div><h1>Elke minuut telt aan de gate.</h1><p>Bekijk wachttijden, ontdek knelpunten en vergelijk de impact per terminal.</p></div>
+            <div><h1>Elke minuut telt aan de gate.</h1><p>Importeer je bezoekbestand via Eigen data, of verken de synthetische terminaldemo.</p></div>
             <details><summary>Over deze demo</summary><p>Zelfstandig portfolio van Philippe Godfroy. KPI’s en terminalfactoren zijn synthetisch; truckevents zijn gedeelde voorbeelden. AI Insights bevat vooraf geschreven aanbevelingen. Er is geen koppeling met een terminal of AI-model.</p><a href="https://github.com/phlppgdfry/portpulse">Bekijk de broncode en aanpak</a></details>
           </section>
+          <div hidden={activeTab !== 'data'}><VisitAnalysis /></div>
           {activeTab === 'dashboard'   && <DashboardTab />}
           {activeTab === 'analyse'     && <AnalyseTab />}
           {activeTab === 'contractors' && <ContractorsTab />}
