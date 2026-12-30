@@ -32,7 +32,7 @@ export function TruckLog() {
     <div className="bg-[#111827] rounded-xl border border-white/5 p-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
         <div>
-          <h2 className="text-sm font-semibold text-white">Live truck events</h2>
+          <h2 className="text-sm font-semibold text-white">Voorbeeldbezoeken</h2>
           <p className="text-xs text-slate-500 mt-0.5">
             {recentTrucks.length} trucks ·
             <span className="text-amber-400 ml-1">{waiting} wachtend</span> ·

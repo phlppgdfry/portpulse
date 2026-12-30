@@ -1,10 +1,11 @@
-import { LayoutDashboard, BarChart2, Users, Sparkles } from 'lucide-react';
+import { LayoutDashboard, BarChart2, Users, Sparkles, Upload } from 'lucide-react';
 
-export type Tab = 'dashboard' | 'analyse' | 'contractors' | 'ai';
+export type Tab = 'dashboard' | 'analyse' | 'contractors' | 'ai' | 'data';
 
 interface Props { active: Tab; onSelect: (tab: Tab) => void; }
 
 const TABS: { id: Tab; label: string; icon: React.ReactNode; badge?: string }[] = [
+  { id: 'data',        label: 'Eigen data',    icon: <Upload size={14} /> },
   { id: 'dashboard',   label: 'Dashboard',    icon: <LayoutDashboard size={14} /> },
   { id: 'analyse',     label: 'Analyse',      icon: <BarChart2 size={14} />       },
   { id: 'contractors', label: 'Contractors',  icon: <Users size={14} />           },

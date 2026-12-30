@@ -2,6 +2,13 @@
 
 ## Try it in two minutes
 
+For the local-data workflow: open **Eigen data**, try the three synthetic visits,
+filter an arrival date/shift, and download CSV plus the printable HTML report.
+Then import a CSV matching [the data contract](DATA.md). Imported data is local,
+never mixed into the synthetic terminal dashboards. See the [29 December check](VERIFICATION-2026-12-29.md).
+
+For the separate synthetic dashboard:
+
 1. Inspect the gate dashboard and its wait-time chart.
 2. Switch terminal to compare the synthetic KPI scenarios.
 3. Filter the truck log, then inspect Analyse and the congestion heatmap.
